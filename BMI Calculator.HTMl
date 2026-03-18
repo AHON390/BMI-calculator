@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator & Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #map { height: 300px; width: 100%; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h2>BMI Calculator</h2>
+    <form method="POST">
+        Weight (kg): <input type="number" name="weight" step="0.1" required><br>
+        Height (cm): <input type="number" name="height" step="0.1" required><br>
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if bmi %}
+        <h3>Your BMI is: {{ bmi }}</h3>
+    {% endif %}
+
+    <hr>
+    <h3>Your Location</h3>
+    <button onclick="getLocation()">Show Me on Map</button>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        var map = L.map('map').setView([0, 0], 2);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    var lat = position.coords.latitude;
+                    var lon = position.coords.longitude;
+                    map.setView([lat, lon], 13);
+                    L.marker([lat, lon]).addTo(map).bindPopup("You are here").openPopup();
+                });
+            }
+        }
+    </script>
+</body>
+</html>
